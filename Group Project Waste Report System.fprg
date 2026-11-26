@@ -4,14 +4,14 @@
         <attribute name="name" value="Group Project Waste Report System"/>
         <attribute name="authors" value="Administrator"/>
         <attribute name="about" value=""/>
-        <attribute name="saved" value="2026-11-18 04:05:50 PM"/>
+        <attribute name="saved" value="2026-11-26 04:29:13 PM"/>
         <attribute name="created" value="QWRtaW5pc3RyYXRvcjtERVNLVE9QLTFVTEdGMTY7MjAyNi0xMS0xNjswNToxOToyNCBQTTszNjk4"/>
-        <attribute name="edited" value="QWRtaW5pc3RyYXRvcjtERVNLVE9QLTFVTEdGMTY7MjAyNi0xMS0xODswNDowNTo1MCBQTTs4OzM4MDg="/>
+        <attribute name="edited" value="QWRtaW5pc3RyYXRvcjtERVNLVE9QLTFVTEdGMTY7MjAyNi0xMS0yNjswNDoyOToxMyBQTTsxMTszODU0"/>
     </attributes>
     <function name="Main" type="None" variable="">
         <parameters/>
         <body>
-            <declare name="location, date, status, Description" type="String" array="False" size=""/>
+            <declare name="location, date, status, Description, reportSubmission" type="String" array="False" size=""/>
             <declare name="ReferenceNumber, WasteCategory, ReportChoice" type="Integer" array="False" size=""/>
             <output expression="&quot;Welcome to the Clean Salone Waste Report System&quot;" newline="True"/>
             <output expression="&quot;Do you wish to:&quot; &amp; ToChar(13) &amp; &quot;1. Submit a report&quot; &amp; ToChar(13) &amp; &quot;2. Check a report&quot; &amp; ToChar(13) &amp; &quot;3. Exit&quot;" newline="True"/>
@@ -27,7 +27,30 @@
                     <input variable="WasteCategory"/>
                     <output expression="&quot;Kindly provide a brief description in relation to your report, focusing on the state of the affected environment&quot;" newline="True"/>
                     <input variable="Description"/>
-                    <assign variable="status" expression="&quot;REPORTED&quot;"/>
+                    <output expression="&quot;Confirm report submission? (Yes/No)&quot;" newline="True"/>
+                    <input variable="reportSubmission"/>
+                    <if expression="reportSubmission==&quot;Yes&quot;">
+                        <then>
+                            <output expression="&quot;Report Submitted!&quot;" newline="True"/>
+                        </then>
+                        <else>
+                            <while expression="reportSubmission==&quot;No&quot;">
+                                <output expression="&quot;Noted, kindly fill the blank spaces below by entering the appropriate information that is in accordance with your desired final report&quot;" newline="True"/>
+                                <output expression="&quot;Location: ....&quot; &amp; ToChar(13) &amp; &quot;Date: ....&quot;" newline="True"/>
+                                <input variable="location"/>
+                                <input variable="date"/>
+                                <output expression="&quot;Select a waste category assignment&quot;" newline="True"/>
+                                <output expression="&quot;Choose the appropriate Waste category:&quot; &amp; ToChar(13) &amp; &quot;1. Chemical Waste&quot; &amp; ToChar(13) &amp; &quot;2. Plastic&quot; &amp; ToChar(13) &amp; &quot;3. E-waste&quot; &amp; ToChar(13) &amp; &quot;4. Household waste&quot;" newline="True"/>
+                                <input variable="WasteCategory"/>
+                                <output expression="&quot;Provide a brief description&quot;" newline="True"/>
+                                <input variable="Description"/>
+                                <output expression="&quot;Confirm? (Yes/No)&quot;" newline="True"/>
+                                <input variable="reportSubmission"/>
+                            </while>
+                            <output expression="&quot;Report Submitted!&quot;" newline="True"/>
+                        </else>
+                    </if>
+                    <assign variable="status" expression="&quot;SUBMITTED&quot;"/>
                     <if expression="WasteCategory==1">
                         <then>
                             <output expression="&quot;Location: &quot; &amp; location &amp; ToChar(13) &amp; &quot;Date: &quot; &amp; date &amp; ToChar(13) &amp; &quot;Waste Category: &quot; &amp; WasteCategory &amp; &quot;. Chemical Waste&quot; &amp; ToChar(13) &amp; &quot;Description: &quot; &amp; Description &amp; ToChar(13) &amp; &quot;Report Reference Number: &quot; &amp; &quot;006&quot; &amp; ToChar(13) &amp; &quot;Status: &quot; &amp; status" newline="True"/>
