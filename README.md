@@ -5,6 +5,7 @@ A group collaboration repository created for a programming logic group project
 Function Main
     Declare String location, date, status, Description, reportSubmission
     Declare Integer ReferenceNumber, WasteCategory, ReportChoice
+
     Output "Welcome to the Clean Salone Waste Report System"
     Output "Do you wish to:" & ToChar(13) & "1. Submit a report" & ToChar(13) & "2. Check a report" & ToChar(13) & "3. Exit"
     Input ReportChoice
@@ -72,3 +73,4 @@ Function Main
     End
     Output "Thank you for using the Clean Salone Waste Report System"
 End
+
